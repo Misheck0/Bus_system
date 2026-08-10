@@ -39,7 +39,7 @@ Route::get('/booking/callback', [BookingPaymentController::class, 'callback'])
 
 
 Route::get('/booking/success/{ref}', function ($ref) {
-    $booking = Booking::where('transaction_ref', $ref)->firstOrFail();
+    $booking = Booking::where('booking_success', $ref)->firstOrFail();
     
     return view('booking.success', compact('booking'));
 })->name('booking.success');
